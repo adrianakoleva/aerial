@@ -189,9 +189,10 @@
       <p class="big"><a href="mailto:adi.koleva000@gmail.com">adi.koleva000@gmail.com</a></p>
       <p class="big"><a href="tel:+359884848605">+359 884 848 605</a></p>
     </div>
-    <!-- Set data-endpoint to a form service address (e.g. Formspree) to receive messages directly.
-         While it is empty, the form opens the visitor's own email app with the message filled in. -->
-    <form id="form" data-endpoint="">
+    <!-- Messages go to Formspree, which forwards them to Adriana's email -->
+    <form id="form" action="https://formspree.io/f/mkjbeklp" method="post" data-endpoint="https://formspree.io/f/mkjbeklp">
+      <input type="hidden" name="_subject" value="New message from adrianakoleva.com">
+      <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label>Your name <input name="name" autocomplete="name" required></label>
       <label>Your email <input name="email" type="email" autocomplete="email" required></label>
       <label class="wide">Your message <textarea name="message" rows="5" required></textarea></label>

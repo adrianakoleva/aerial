@@ -98,6 +98,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 label{min-width:0}
 input,textarea{display:block;width:100%;margin-top:.35rem;padding:.7rem .8rem;font:inherit;color:var(--text);background:var(--field);border:0;border-bottom:1px solid #77727f;border-radius:0;min-height:3.1rem}
 textarea{resize:vertical}
+.trap{display:none}
 .wide,.status{grid-column:1/-1}
 form .button{justify-self:start}
 .status{margin:0;min-height:1.5em}

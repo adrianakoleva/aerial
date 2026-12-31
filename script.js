@@ -77,7 +77,7 @@
     e.preventDefault();
     const d = new FormData(form);
     if (!endpoint) {
-      const body = `${d.get('message')}\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nEvent date: ${d.get('date') || 'not set'}\nVenue and ceiling height: ${d.get('venue') || 'not set'}`;
+      const body = `${d.get('message')}\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}`;
       location.href = `mailto:adi.koleva000@gmail.com?subject=${encodeURIComponent('Booking enquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
       status.textContent = 'Your email app should open with the message ready to send. If it doesn’t, write to adi.koleva000@gmail.com.';
       return;

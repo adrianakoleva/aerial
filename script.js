@@ -4,6 +4,7 @@
   const words = [...bar.querySelectorAll('a')], links = [...bar.querySelectorAll('div a')];
   const parts = [document.querySelector('.hero'), ...document.querySelectorAll('main section')];
   const pale = ['about', 'contact'];
+  const up = document.querySelector('.up');
   const waveOf = p => p.querySelector('.wave');
 
   // which section shows at this point, following the curve where two sections meet
@@ -30,6 +31,11 @@
       const r = a.getBoundingClientRect();
       a.classList.toggle('dark', pale.includes(at(r.left + r.width / 2, r.top + r.height / 2).id));
     });
+
+    const u = up.getBoundingClientRect(), under = at(u.left + u.width / 2, u.top + u.height / 2);
+    up.classList.toggle('dark', pale.includes(under.id));
+    up.classList.toggle('away', parts[0].getBoundingClientRect().bottom > innerHeight * .75);
+    up.style.setProperty('--patch', getComputedStyle(under).backgroundColor);
 
     // melt only where the background is one flat colour, never across a curve
     const i = parts.findLastIndex(p => p.getBoundingClientRect().top <= 0);

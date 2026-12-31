@@ -1,0 +1,82 @@
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia Tall";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Tall";src:url(fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{--air:#cfdeea;--chalk:#f3f7fa;--ink:#2b0d27;--silk:#b30f40;--fold:#7d0a30;--pad:clamp(1.25rem,5vw,5rem)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 1.125rem/1.55 "Sofia Sans",sans-serif}
+h1,h2,h3{font-family:"Sofia Tall",sans-serif;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(4.5rem,11vw,9rem);line-height:.8}
+h3{font-size:2.5rem;line-height:1}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.14em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-99rem;z-index:9;background:var(--ink);color:#fff;padding:.75rem 1rem}
+.skip:focus{left:0;top:0}
+section{padding:clamp(4rem,9vw,8rem) var(--pad)}
+.button{display:inline-block;background:var(--silk);color:#fff;font:700 1.125rem/1 "Sofia Sans",sans-serif;text-decoration:none;padding:1rem 1.5rem;border:0;cursor:pointer}
+.button:hover{background:var(--fold)}
+
+.hero{position:relative;min-height:100svh;background:var(--air);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+#silks{position:absolute;inset:0;width:100%;height:100%}
+.hero nav,.hero-text{position:relative}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding:1.25rem var(--pad)}
+nav a{font-weight:600;text-decoration:none;padding:.5rem 0}
+nav a:hover{text-decoration:underline}
+.hero-text{padding:2rem var(--pad) clamp(1.5rem,4vw,3.5rem)}
+h1{font-size:min(25vw,43svh);line-height:.76;font-weight:900;margin-left:-.02em}
+.hero-text p{max-width:25rem;font-size:1.3rem;line-height:1.4;margin:1.75rem 0 0}
+.hero-text .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;max-width:none;font-size:1.125rem;font-weight:600}
+
+.rig{margin-top:3rem;border-top:10px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,3rem)}
+.rig svg{display:block;height:24rem;max-width:100%;margin:0 auto 2rem}
+.rig p{margin:.6rem 0 1.25rem}
+h4{margin:0;font-size:1.125rem;font-weight:700}
+ul{margin:.25rem 0 0;padding-left:1.1rem}
+li::marker{color:var(--silk)}
+
+.gallery{background:var(--air)}
+.gallery h3{margin:3rem 0 1.25rem}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(9rem,19vw,18rem);grid-auto-flow:dense;gap:.75rem}
+.frame{background:#b9cddd;display:grid;place-items:center;color:var(--ink)}
+.tall{grid-row:span 2}
+.video{aspect-ratio:16/9;max-width:70rem}
+.photos img{width:100%;height:100%;object-fit:cover;display:block}
+
+.about{background:var(--silk);color:#fff;display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
+.prose{max-width:38rem;font-size:1.25rem}
+.lead{font:800 clamp(2.5rem,5vw,4rem)/.95 "Sofia Tall",sans-serif;margin:0 0 2rem;text-wrap:balance}
+
+.contact{background:var(--ink);color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,6vw,6rem);margin-top:3rem}
+.direct p{margin:0 0 1.5rem;max-width:28rem}
+.direct .big{font:700 clamp(1.9rem,3.2vw,2.75rem)/1.1 "Sofia Tall",sans-serif;margin-bottom:1rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+label{font-weight:600;min-width:0}
+input,textarea{display:block;width:100%;margin-top:.35rem;padding:.75rem;font:inherit;font-weight:400;color:var(--ink);background:var(--chalk);border:0;border-radius:0;min-height:3.1rem}
+textarea{resize:vertical}
+.wide,.status{grid-column:1/-1}
+form .button{justify-self:start}
+.status{margin:0;min-height:1.5em}
+footer{background:var(--ink);color:#fff;display:flex;justify-content:space-between;padding:1.5rem var(--pad)}
+footer p{margin:0}
+
+@media(max-width:60rem){
+  .rig{grid-template-columns:1fr 1fr}
+  .about,.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:40rem){
+  h1{font-size:29vw}
+  .hero-text p{max-width:14.5rem}
+  .hero-text .actions{flex-direction:column;align-items:flex-start}
+  nav{gap:.25rem 1.25rem}
+  .rig{grid-template-columns:1fr;gap:0;border-top:0}
+  .rig article{border-top:8px solid var(--ink);display:grid;grid-template-columns:6.5rem 1fr;gap:1.25rem;padding-bottom:2.5rem}
+  .rig svg{height:auto;width:100%;margin:0}
+  .rig article>div{padding-top:1.5rem}
+  .photos{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
+  form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

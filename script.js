@@ -1,3 +1,31 @@
+// Photo album: one photo at a time, with arrows, swipe and arrow keys
+(() => {
+  const strip = document.querySelector('.photos'), n = strip.children.length;
+  const count = document.querySelector('.count');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let at = 0, moving;
+  const label = () => { const t = `${at + 1} of ${n}`; if (count.textContent !== t) count.textContent = t; };
+  const go = i => {
+    const wrap = i < 0 || i >= n;
+    at = (i + n) % n;
+    label();
+    // hold the number steady until the slide has settled
+    clearTimeout(moving); moving = setTimeout(() => { moving = 0; }, 700);
+    strip.scrollTo({ left: at * strip.clientWidth, behavior: wrap || calm.matches ? 'instant' : 'smooth' });
+  };
+  document.querySelector('.back').onclick = () => go(at - 1);
+  document.querySelector('.forward').onclick = () => go(at + 1);
+  strip.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+  });
+  strip.addEventListener('scroll', () => {
+    if (moving) return;
+    at = Math.round(strip.scrollLeft / strip.clientWidth); label();
+  }, { passive: true });
+  addEventListener('resize', () => strip.scrollTo({ left: at * strip.clientWidth, behavior: 'instant' }));
+})();
+
 // Photo viewer: opens gallery photos full screen
 (() => {
   const links = [...document.querySelectorAll('.photos a')], box = document.getElementById('viewer');

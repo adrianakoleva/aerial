@@ -40,7 +40,7 @@ h1{font-size:clamp(4.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.015em}
 .rig{margin-top:3rem;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,3rem)}
 .rig article{padding-top:3.5rem;position:relative}
 .rig article::before{content:"";position:absolute;top:0;left:18%;right:18%;height:3.5rem;border:solid var(--crimson);border-width:0 1.5px}
-.rig img{display:block;width:100%;height:auto;margin-bottom:1.5rem;filter:grayscale(1) contrast(1.08) brightness(1.15)} /* the filter makes the act photos black and white; act-trapeze.jpg is already black and white */
+.rig img{display:block;width:100%;height:auto;margin-bottom:1.5rem}
 .rig p{margin:.6rem 0 1.25rem}
 h4{margin:0;font:italic 500 1.35rem/1.2 var(--display);color:var(--crimson)}
 ul{margin:.35rem 0 0;padding-left:1.1rem}

@@ -1,3 +1,24 @@
+// The menu: solid after scrolling, shows the name once the big one is gone, marks the current section
+(() => {
+  const bar = document.querySelector('.bar'), title = document.querySelector('h1');
+  const links = [...bar.querySelectorAll('div a')];
+  const parts = links.map(a => document.querySelector(a.getAttribute('href')));
+  let due = false;
+  const update = () => {
+    due = false;
+    bar.classList.toggle('at-top', scrollY < 24);
+    bar.classList.toggle('on-hero', title.getBoundingClientRect().bottom > 60);
+    const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    let now = parts.findLastIndex(p => p.getBoundingClientRect().top < innerHeight * .4);
+    if (end) now = parts.length - 1;
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  const ask = () => { if (!due) { due = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  update();
+})();
+
 // The ribbons between sections unroll the first time each one comes into view
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

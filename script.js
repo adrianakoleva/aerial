@@ -35,7 +35,7 @@
     const i = parts.findLastIndex(p => p.getBoundingClientRect().top <= 0);
     const here = parts[Math.max(i, 0)], next = parts[i + 1];
     const clear = !next || next.getBoundingClientRect().top > 110;
-    const begun = i > 0 ? waveOf(here).getBoundingClientRect().bottom <= 0 : head.top < 140;
+    const begun = i > 0 ? here.querySelector('h2').getBoundingClientRect().top < 44 : head.top < 140;
     bar.classList.toggle('melt', clear && begun);
     if (clear && begun) bar.style.setProperty('--under', getComputedStyle(here).backgroundColor);
 

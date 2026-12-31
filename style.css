@@ -70,6 +70,9 @@ li::marker{color:var(--crimson)}
 .prose .lead{font:italic 400 clamp(2.1rem,3.8vw,3.25rem)/1.05 var(--display);color:var(--crimson);margin:0 0 2rem;text-wrap:balance}
 
 .contact{background:var(--black);color:#fff}
+.contact::before{content:"";display:block;border-top:1px solid #4a4545;margin-bottom:clamp(4.5rem,9vw,8.5rem)}
+.gallery + .contact{padding-top:0}
+.about + .acts{padding-top:0}
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,6vw,6rem);margin-top:3rem}
 .direct p{margin:0 0 1.5rem;max-width:28rem}
 .direct .big{font:italic 500 clamp(1.7rem,2.5vw,2.25rem)/1.15 var(--display);font-variant-numeric:lining-nums;margin-bottom:1rem}

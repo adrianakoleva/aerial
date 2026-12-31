@@ -22,11 +22,13 @@ section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(-
 .acts{--shade:var(--medium);--above:var(--about);--ribbon:#ece4df;--silver:#f3e6dc;--line:#927468;color:#fcf9f7}
 .gallery{--shade:var(--deep);--above:var(--medium);--ribbon:#dccabf}
 .contact{--shade:var(--pale);--above:var(--deep);--ribbon:#9a8074}
-/* a soft sheen, like light on the costume; it fades out before the curved edges */
-.acts{background-image:radial-gradient(ellipse 55% 42% at 72% 46%,#8a776d99,transparent),radial-gradient(ellipse 45% 36% at 12% 58%,#7d6a6180,transparent)}
-/* brushed silver: angled bands of light, settling to one flat shade at the bottom edge */
-.about{background-image:linear-gradient(to top,var(--shade) 3%,transparent 30%),linear-gradient(108deg,#94959a,#c3c4c8 20%,#a5a6ab 38%,#d9dadd 57%,#b0b1b6 74%,#9a9ba0 88%,#bcbdc1)}
-.contact{background-image:radial-gradient(ellipse 50% 40% at 26% 50%,#dcd2ca,transparent)}
+/* brushed metal: angled bands of light in each section's own colour,
+   settling to one flat shade at the bottom so the curved edges match */
+.about{--low:#94959a;--glow:#c3c4c8;--shine:#d9dadd}
+.acts{--low:#55463f;--glow:#77655c;--shine:#836f65}
+.gallery{--low:#211e1e;--glow:#393434;--shine:#474140}
+.contact{--low:#ae9e93;--glow:#d5c9c0;--shine:#e4dbd4}
+.about,.acts,.gallery,.contact{background-image:linear-gradient(to top,var(--shade) 1rem,transparent 18rem),linear-gradient(108deg,var(--low),var(--glow) 20%,var(--shade) 38%,var(--shine) 57%,var(--shade) 74%,var(--low) 88%,var(--glow))}
 /* light sections use dark text */
 .contact,footer{--text:#2c211d;color:var(--text);color-scheme:light}
 .contact{--field:#f0e8e2}

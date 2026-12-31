@@ -54,8 +54,8 @@ section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(-
 /* the menu floats over the page as plain text; script.js makes each word light or dark to suit what is behind it */
 .bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:.7rem var(--pad);pointer-events:none}
 /* page text melts into the section's own colour before it reaches the menu, so words never collide */
-.bar::before{content:"";position:absolute;inset:0 0 auto;height:6.5rem;z-index:-1;background:linear-gradient(var(--under,transparent) 48%,transparent);opacity:0;transition:opacity .25s}
-.bar.melt::before{opacity:1}
+.bar::before{content:"";position:absolute;inset:0 0 auto;height:6.5rem;z-index:-1;background:linear-gradient(var(--under,transparent) 48%,transparent);opacity:0}
+.bar.melt::before{opacity:1;transition:opacity .25s}
 .bar.on-hero::before{-webkit-mask-image:linear-gradient(to right,transparent 38%,#000 46%);mask-image:linear-gradient(to right,transparent 38%,#000 46%)}
 .bar div{display:flex;gap:2rem;margin-left:auto}
 .bar a{font:italic 500 1.6rem/1 var(--display);color:#fcf9f7;text-decoration:none;padding:.5rem 0;white-space:nowrap;pointer-events:auto;transition:color .2s}

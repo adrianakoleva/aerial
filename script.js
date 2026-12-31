@@ -1,64 +1,30 @@
-// Two lengths of silk hanging in the hero. They drift slowly and answer the pointer.
+// Photo viewer: opens gallery photos full screen
 (() => {
-  const c = document.getElementById('silks'), g = c.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let w, h, wind = 0, target = 0, visible = true, raf = 0;
-
-  const size = () => {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    w = c.clientWidth; h = c.clientHeight;
-    c.width = w * d; c.height = h * d;
-    g.setTransform(d, 0, 0, d, 0, 0);
-    draw(performance.now());
+  const links = [...document.querySelectorAll('.photos a')], box = document.getElementById('viewer');
+  const img = box.querySelector('img');
+  let at = 0, x0 = 0;
+  const show = i => {
+    at = (i + links.length) % links.length;
+    img.src = links[at].href;
+    img.alt = links[at].querySelector('img').alt;
   };
-
-  const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
-
-  function panel(side, t, dark, light) {
-    const N = 46, S = 36, narrow = w < 640;
-    const top = w * (narrow ? .9 : .76), wide = Math.min(w * (narrow ? .12 : .17), 260), move = narrow ? .35 : 1;
-    const at = (u, v) => {
-      const open = Math.pow(v, 1.7);
-      const half = 11 + wide * open * .62;
-      const sway = Math.sin(t / 2600 + v * 2.6 + side) * 26 * v * move + wind * 90 * v * v * move;
-      const drift = side * wide * .62 * open + Math.sin(v * 7 + side * 1.3) * 12 * v;
-      const ripple = Math.sin(u * 9 + v * 5 + t / 1900) * 7 * v;
-      return [top + side * 7 + drift + sway + ripple + (u - .5) * 2 * half, v * (h + 30) - 10];
-    };
-    for (let i = 0; i < N; i++) {
-      const a = i / N, b = 1; // each strip runs to the far edge, so no seams show
-      const fold = .5 + .5 * Math.sin(a * 21 + side + Math.sin(t / 3000 + a * 4) * .7);
-      g.fillStyle = `rgb(${mix(dark, light, fold)})`;
-      g.beginPath();
-      for (let s = 0; s <= S; s++) g.lineTo(...at(a, s / S));
-      for (let s = S; s >= 0; s--) g.lineTo(...at(b, s / S));
-      g.fill();
-    }
-  }
-
-  function draw(t) {
-    g.clearRect(0, 0, w, h);
-    panel(1, t, [96, 6, 36], [160, 12, 56]);
-    panel(-1, t, [140, 9, 48], [214, 30, 84]);
-  }
-  function loop(t) {
-    wind += (target - wind) * .03; target *= .985;
-    draw(t);
-    raf = visible ? requestAnimationFrame(loop) : 0;
-  }
-
-  addEventListener('resize', size);
-  size();
-  if (still) return;
-  let last = null;
-  c.parentElement.addEventListener('pointermove', e => {
-    if (last !== null) target = Math.max(-1, Math.min(1, target + (e.clientX - last) / 500));
-    last = e.clientX;
+  links.forEach((a, i) => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); show(i); box.showModal();
+  }));
+  box.querySelector('.prev').onclick = () => show(at - 1);
+  box.querySelector('.next').onclick = () => show(at + 1);
+  box.querySelector('.close').onclick = () => box.close();
+  box.addEventListener('close', () => links[at].focus());
+  box.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
   });
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible && !raf) raf = requestAnimationFrame(loop);
-  }).observe(c);
+  box.addEventListener('touchstart', e => { x0 = e.changedTouches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    const d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 50) show(at + (d < 0 ? 1 : -1));
+  });
 })();
 
 // Contact form

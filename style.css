@@ -1,82 +1,103 @@
-@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-@font-face{font-family:"Sofia Sans";src:url(fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Sofia Tall";src:url(fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
-@font-face{font-family:"Sofia Tall";src:url(fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* Same look as the CV: black, white and crimson, Cormorant Garamond italic with Lora */
+@font-face{font-family:"Cormorant Garamond";font-style:italic;src:url(fonts/cormorant-garamond-latin-wght-italic.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;src:url(fonts/cormorant-garamond-cyrillic-wght-italic.woff2) format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Lora";src:url(fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Lora";src:url(fonts/lora-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-:root{--air:#cfdeea;--chalk:#f3f7fa;--ink:#2b0d27;--silk:#b30f40;--fold:#7d0a30;--pad:clamp(1.25rem,5vw,5rem)}
+:root{--black:#070707;--ink:#141414;--crimson:#b3122e;--display:"Cormorant Garamond",Georgia,serif;--pad:clamp(1.25rem,6vw,6rem)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--chalk);color:var(--ink);font:400 1.125rem/1.55 "Sofia Sans",sans-serif}
-h1,h2,h3{font-family:"Sofia Tall",sans-serif;font-weight:800;margin:0;text-wrap:balance}
-h2{font-size:clamp(4.5rem,11vw,9rem);line-height:.8}
-h3{font-size:2.5rem;line-height:1}
-a{color:inherit;text-underline-offset:.2em}
-a:hover{text-decoration-thickness:.14em}
-:focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.skip{position:absolute;left:-99rem;z-index:9;background:var(--ink);color:#fff;padding:.75rem 1rem}
+body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.65 "Lora",Georgia,serif}
+h1,h2,h3{font-family:var(--display);font-style:italic;font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:clamp(3.25rem,6.5vw,5.5rem);line-height:.95;letter-spacing:-.01em}
+h3{font-size:2.1rem;font-weight:500;line-height:1.1}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.3em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.skip{position:absolute;left:-99rem;z-index:9;background:var(--black);color:#fff;padding:.75rem 1rem}
 .skip:focus{left:0;top:0}
-section{padding:clamp(4rem,9vw,8rem) var(--pad)}
-.button{display:inline-block;background:var(--silk);color:#fff;font:700 1.125rem/1 "Sofia Sans",sans-serif;text-decoration:none;padding:1rem 1.5rem;border:0;cursor:pointer}
-.button:hover{background:var(--fold)}
+section{padding:clamp(4.5rem,9vw,8.5rem) var(--pad)}
+.button{display:inline-block;background:var(--crimson);color:#fff;font:500 1.0625rem/1 "Lora",Georgia,serif;text-decoration:none;padding:1rem 1.6rem;border:0;cursor:pointer}
+.button:hover{background:#8e0e24}
 
-.hero{position:relative;min-height:100svh;background:var(--air);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-#silks{position:absolute;inset:0;width:100%;height:100%}
-.hero nav,.hero-text{position:relative}
-nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;padding:1.25rem var(--pad)}
-nav a{font-weight:600;text-decoration:none;padding:.5rem 0}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;overflow:hidden}
+.hero-photo{grid-row:1/3;background:var(--black);position:relative}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:18% 60%}
+.ribbon{position:absolute;left:31%;top:0;width:69%;height:14rem;fill:none;stroke:var(--crimson);stroke-width:3.5;stroke-linecap:round;pointer-events:none}
+.ribbon path{vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:unroll 2.4s cubic-bezier(.3,.1,.2,1) both}
+.ribbon path:nth-child(2){stroke-width:1.5;stroke-opacity:.6}
+.ribbon path:nth-child(3){stroke:#777;stroke-width:1.2}
+@keyframes unroll{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+nav{position:relative;grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 2rem;padding:1.25rem var(--pad)}
+nav a{text-decoration:none;padding:.4rem 0}
 nav a:hover{text-decoration:underline}
-.hero-text{padding:2rem var(--pad) clamp(1.5rem,4vw,3.5rem)}
-h1{font-size:min(25vw,43svh);line-height:.76;font-weight:900;margin-left:-.02em}
-.hero-text p{max-width:25rem;font-size:1.3rem;line-height:1.4;margin:1.75rem 0 0}
-.hero-text .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;max-width:none;font-size:1.125rem;font-weight:600}
+.hero-text{position:relative;grid-column:2;align-self:center;padding:9rem var(--pad) 3rem clamp(2rem,5vw,5rem)}
+h1{font-size:clamp(4.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.015em}
+.hero-text p{max-width:30rem;margin:1.25rem 0 0}
+.hero-text .role{font:italic 500 clamp(1.6rem,2.4vw,2.25rem)/1.2 var(--display);color:var(--crimson);margin-top:1.75rem}
+.hero-text .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.25rem}
 
-.rig{margin-top:3rem;border-top:10px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,3rem)}
-.rig svg{display:block;height:24rem;max-width:100%;margin:0 auto 2rem}
+.rig{margin-top:3rem;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.25rem,3vw,3rem)}
+.rig article{padding-top:3.5rem;position:relative}
+.rig article::before{content:"";position:absolute;top:0;left:18%;right:18%;height:3.5rem;border:solid var(--crimson);border-width:0 1.5px}
+.rig img{display:block;width:100%;height:auto;margin-bottom:1.5rem}
 .rig p{margin:.6rem 0 1.25rem}
-h4{margin:0;font-size:1.125rem;font-weight:700}
-ul{margin:.25rem 0 0;padding-left:1.1rem}
-li::marker{color:var(--silk)}
+h4{margin:0;font:italic 500 1.35rem/1.2 var(--display);color:var(--crimson)}
+ul{margin:.35rem 0 0;padding-left:1.1rem}
+li::marker{color:var(--crimson)}
 
-.gallery{background:var(--air)}
+.gallery{background:var(--black);color:#fff}
 .gallery h3{margin:3rem 0 1.25rem}
-.photos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(9rem,19vw,18rem);grid-auto-flow:dense;gap:.75rem}
-.frame{background:#b9cddd;display:grid;place-items:center;color:var(--ink)}
-.tall{grid-row:span 2}
+.photos{--h:21rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.photos::after{content:"";flex:1000 1 0}
+.photos a{flex:var(--r) 1 calc(var(--r)*var(--h));aspect-ratio:var(--r)}
+.frame{background:#1d1c1c;display:grid;place-items:center;color:#c9c4c4}
 .video{aspect-ratio:16/9;max-width:70rem}
 .photos img{width:100%;height:100%;object-fit:cover;display:block}
 
-.about{background:var(--silk);color:#fff;display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
-.prose{max-width:38rem;font-size:1.25rem}
-.lead{font:800 clamp(2.5rem,5vw,4rem)/.95 "Sofia Tall",sans-serif;margin:0 0 2rem;text-wrap:balance}
+.about img{display:block;width:100%;height:auto;margin-top:2.5rem}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
+.prose{max-width:40rem}
+.prose p{margin:0 0 1.25rem}
+.prose .lead{font:italic 400 clamp(2.1rem,3.8vw,3.25rem)/1.05 var(--display);color:var(--crimson);margin:0 0 2rem;text-wrap:balance}
 
-.contact{background:var(--ink);color:#fff}
+.contact{background:var(--black);color:#fff}
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,6vw,6rem);margin-top:3rem}
 .direct p{margin:0 0 1.5rem;max-width:28rem}
-.direct .big{font:700 clamp(1.9rem,3.2vw,2.75rem)/1.1 "Sofia Tall",sans-serif;margin-bottom:1rem}
-form{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
-label{font-weight:600;min-width:0}
-input,textarea{display:block;width:100%;margin-top:.35rem;padding:.75rem;font:inherit;font-weight:400;color:var(--ink);background:var(--chalk);border:0;border-radius:0;min-height:3.1rem}
+.direct .big{font:italic 500 clamp(1.7rem,2.5vw,2.25rem)/1.15 var(--display);font-variant-numeric:lining-nums;margin-bottom:1rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+label{min-width:0}
+input,textarea{display:block;width:100%;margin-top:.35rem;padding:.7rem .8rem;font:inherit;color:#fff;background:#1d1c1c;border:0;border-bottom:1px solid #a39c9c;border-radius:0;min-height:3.1rem;color-scheme:dark}
 textarea{resize:vertical}
 .wide,.status{grid-column:1/-1}
 form .button{justify-self:start}
 .status{margin:0;min-height:1.5em}
-footer{background:var(--ink);color:#fff;display:flex;justify-content:space-between;padding:1.5rem var(--pad)}
+footer{background:var(--black);color:#fff;display:flex;justify-content:space-between;padding:1.5rem var(--pad)}
 footer p{margin:0}
+
+#viewer{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:var(--black);color:#fff}
+#viewer img{position:absolute;inset:0;width:100%;height:calc(100% - 4rem);object-fit:contain}
+#viewer button{position:absolute;bottom:.5rem;font:inherit;color:#fff;background:none;border:0;padding:.75rem 1.25rem;cursor:pointer}
+#viewer button:hover{text-decoration:underline;text-underline-offset:.3em}
+.prev{left:.5rem}.next{right:.5rem}#viewer .close{left:50%;transform:translateX(-50%)}
 
 @media(max-width:60rem){
   .rig{grid-template-columns:1fr 1fr}
   .about,.contact-grid{grid-template-columns:1fr}
 }
+@media(max-width:48rem){
+  .hero{display:block}
+  .hero-photo{height:62svh}
+  .hero-photo img{object-position:30% 68%}
+  .ribbon{left:0;width:100%;top:calc(62svh - 2px);height:7rem}
+  nav{position:absolute;inset:0 0 auto;color:#fff;justify-content:flex-start;gap:.25rem 1.35rem;padding:1rem var(--pad);background:linear-gradient(#070707cc,#07070700)}
+  .hero-text{padding:6.5rem var(--pad) 3rem}
+  h1{font-size:clamp(3.5rem,20vw,7rem)}
+}
 @media(max-width:40rem){
-  h1{font-size:29vw}
-  .hero-text p{max-width:14.5rem}
-  .hero-text .actions{flex-direction:column;align-items:flex-start}
-  nav{gap:.25rem 1.25rem}
   .rig{grid-template-columns:1fr;gap:0;border-top:0}
-  .rig article{border-top:8px solid var(--ink);display:grid;grid-template-columns:6.5rem 1fr;gap:1.25rem;padding-bottom:2.5rem}
-  .rig svg{height:auto;width:100%;margin:0}
-  .rig article>div{padding-top:1.5rem}
-  .photos{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}
+  .rig article{border-top:2px solid var(--ink);padding-bottom:3rem}
+  .photos{--h:9.5rem;gap:.4rem}
   form{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ribbon path{animation:none}}

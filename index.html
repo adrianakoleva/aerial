@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://www.adrianakoleva.com/">
 <meta property="og:title" content="Adriana Koleva, aerial artist">
 <meta property="og:description" content="Aerial silks, aerial hoop and dance trapeze for events, concerts and live shows.">
+<meta property="og:image" content="https://www.adrianakoleva.com/images/hero.jpg">
 <meta property="og:url" content="https://www.adrianakoleva.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +17,12 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="hero" id="top">
-  <canvas id="silks" aria-hidden="true"></canvas>
+  <div class="hero-photo"><img src="images/hero.jpg" alt="Adriana performing on a trapeze at night" width="1500" height="2249"></div>
+  <svg class="ribbon" viewBox="0 0 1000 210" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M0 -8C40 60 72 122 190 134C330 148 420 88 550 92C690 96 750 128 860 116C930 108 970 76 1010 60"/>
+    <path pathLength="1" d="M34 -8C70 68 108 138 222 150C360 164 446 104 574 108C710 112 768 144 876 132C940 124 980 98 1010 84"/>
+    <path pathLength="1" d="M-30 -8C8 48 40 106 158 118C300 132 392 68 522 72C664 76 726 108 840 96C916 88 962 52 1010 36"/>
+  </svg>
   <nav aria-label="Main">
     <a href="#acts">Acts</a>
     <a href="#gallery">Gallery</a>
@@ -24,8 +30,9 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="hero-text">
-    <h1>Adriana<br>Koleva</h1>
-    <p>Aerial artist performing silks, hoop and dance trapeze at events, concerts and live shows.</p>
+    <h1>Adriana Koleva</h1>
+    <p class="role">Aerial artist, performer &amp; instructor</p>
+    <p>Aerial silks, dance trapeze and aerial hoop for events, concerts and live shows.</p>
     <p class="actions"><a class="button" href="#contact">Book an act</a> <a href="#videos">Watch the showreel</a></p>
   </div>
 </header>
@@ -37,7 +44,7 @@
   <div class="rig">
 
     <article>
-      <svg viewBox="0 0 200 400" aria-hidden="true"><path d="M92 0h9c2 120-6 190-30 290-8 38-12 70-34 100H18c18-60 30-90 42-140C82 160 92 100 92 0z" fill="#b30f40"/><path d="M99 0h9c0 100 12 170 32 250 12 46 28 90 42 140h-24c-18-30-20-66-28-100C108 190 97 120 99 0z" fill="#7d0a30"/></svg>
+      <img src="images/act-silks.jpg" alt="Adriana in a backbend on red aerial silks" width="900" height="1200" loading="lazy">
       <div>
         <h3>Aerial silks</h3>
         <p>Climbs, wraps and drops on two long lengths of fabric.</p>
@@ -47,7 +54,7 @@
     </article>
 
     <article>
-      <svg viewBox="0 0 200 400" aria-hidden="true" fill="none" stroke="#2b0d27"><path d="M100 0v60M100 60 42 296M100 60l58 236" stroke-width="5"/><path d="M34 298h132" stroke="#b30f40" stroke-width="13" stroke-linecap="round"/></svg>
+      <img src="images/act-trapeze.jpg" alt="Adriana arching backwards on a trapeze" width="900" height="1200" loading="lazy">
       <div>
         <h3>Trapeze</h3>
         <p>Dance trapeze hangs from a single point, so it spins and swings with the movement.</p>
@@ -57,7 +64,7 @@
     </article>
 
     <article>
-      <svg viewBox="0 0 200 400" aria-hidden="true" fill="none"><path d="M100 0v150" stroke="#2b0d27" stroke-width="5"/><circle cx="100" cy="238" r="84" stroke="#b30f40" stroke-width="12"/></svg>
+      <img src="images/act-hoop.jpg" alt="Adriana upside down in an aerial hoop" width="900" height="1200" loading="lazy">
       <div>
         <h3>Aerial hoop</h3>
         <p>Shapes, balances and spins in and around a suspended steel ring.</p>
@@ -67,10 +74,10 @@
     </article>
 
     <article>
-      <svg viewBox="0 0 200 400" aria-hidden="true" fill="none" stroke-width="5" stroke-linecap="round"><path d="M100 0C98 120 40 200 34 385M100 0c0 130-32 210-36 390M100 0c0 130-6 220-8 385" stroke="#b30f40"/><path d="M100 0c2 130 18 220 22 390M100 0c2 120 46 210 52 385M100 0c4 110 70 200 78 375" stroke="#7d0a30"/></svg>
+      <img src="images/act-custom.jpg" alt="Adriana on white silks above a concert stage" width="900" height="1200" loading="lazy">
       <div>
         <h3>Custom acts</h3>
-        <p>An act made for your event, music or theme. It can be a duo on silks or hoop, or a multi-cord piece.</p>
+        <p>An act made for your event, music or theme. It can be a duo on silks or hoop, or a multicorde piece.</p>
         <h4>What I need</h4>
         <ul><li>Your idea, the date and the venue</li></ul>
       </div>
@@ -82,10 +89,31 @@
 <section class="gallery" id="gallery">
   <h2>Gallery</h2>
   <h3 id="photos">Photos</h3>
-  <!-- PHOTOS: replace each empty frame with an image -->
   <div class="photos">
-    <div class="frame tall">Photo</div><div class="frame">Photo</div><div class="frame">Photo</div>
-    <div class="frame tall">Photo</div><div class="frame">Photo</div><div class="frame">Photo</div>
+    <a href="images/red-silks-1.jpg" style="--r:1.500"><img src="images/red-silks-1-small.jpg" alt="Backbend between two red aerial silks" width="1100" height="733" loading="lazy"></a>
+    <a href="images/trapeze-1.jpg" style="--r:1.500"><img src="images/trapeze-1-small.jpg" alt="Arching backwards on a trapeze in a red costume" width="1100" height="733" loading="lazy"></a>
+    <a href="images/red-silks-2.jpg" style="--r:1.500"><img src="images/red-silks-2-small.jpg" alt="Hanging forward, wrapped in red aerial silks" width="1100" height="733" loading="lazy"></a>
+    <a href="images/trapeze-2.jpg" style="--r:0.667"><img src="images/trapeze-2-small.jpg" alt="Hanging upside down from a trapeze by the feet" width="507" height="760" loading="lazy"></a>
+    <a href="images/hoop-1.jpg" style="--r:0.667"><img src="images/hoop-1-small.jpg" alt="Split in an aerial hoop in front of blue stage lights" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-3.jpg" style="--r:1.500"><img src="images/trapeze-3-small.jpg" alt="Hanging from one leg on a trapeze, seen from the side" width="1100" height="733" loading="lazy"></a>
+    <a href="images/hoop-2.jpg" style="--r:0.667"><img src="images/hoop-2-small.jpg" alt="Upside down inside an aerial hoop" width="507" height="760" loading="lazy"></a>
+    <a href="images/hoop-3.jpg" style="--r:1.500"><img src="images/hoop-3-small.jpg" alt="Reaching out from an aerial hoop, one foot on the stage" width="1100" height="733" loading="lazy"></a>
+    <a href="images/white-silks-1.jpg" style="--r:0.667"><img src="images/white-silks-1-small.jpg" alt="High above a concert stage, holding white silks open" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-4.jpg" style="--r:1.498"><img src="images/trapeze-4-small.jpg" alt="Upside down on a trapeze, lit from behind" width="1100" height="734" loading="lazy"></a>
+    <a href="images/white-silks-2.jpg" style="--r:0.667"><img src="images/white-silks-2-small.jpg" alt="Stretching white silks into a wide shape" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-5.jpg" style="--r:1.500"><img src="images/trapeze-5-small.jpg" alt="Backbend over a trapeze at night" width="1100" height="733" loading="lazy"></a>
+    <a href="images/trapeze-6.jpg" style="--r:0.667"><img src="images/trapeze-6-small.jpg" alt="Reaching down from a trapeze above festival lights" width="507" height="760" loading="lazy"></a>
+    <a href="images/hoop-4.jpg" style="--r:1.500"><img src="images/hoop-4-small.jpg" alt="Flying from one hand on an aerial hoop" width="1100" height="733" loading="lazy"></a>
+    <a href="images/white-silks-3.jpg" style="--r:0.667"><img src="images/white-silks-3-small.jpg" alt="Split between white silks at a concert" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-7.jpg" style="--r:1.500"><img src="images/trapeze-7-small.jpg" alt="Standing on a trapeze, leaning into the air" width="1100" height="733" loading="lazy"></a>
+    <a href="images/hoop-5.jpg" style="--r:0.667"><img src="images/hoop-5-small.jpg" alt="Balancing upside down on a tilted aerial hoop" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-8.jpg" style="--r:1.498"><img src="images/trapeze-8-small.jpg" alt="Swinging on a trapeze above the crowd at night" width="1100" height="734" loading="lazy"></a>
+    <a href="images/white-silks-4.jpg" style="--r:0.667"><img src="images/white-silks-4-small.jpg" alt="Climbing white silks in blue light" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-9.jpg" style="--r:1.500"><img src="images/trapeze-9-small.jpg" alt="Kneeling on stage in a red costume, reaching up" width="1100" height="733" loading="lazy"></a>
+    <a href="images/hoop-6.jpg" style="--r:0.667"><img src="images/hoop-6-small.jpg" alt="Folded over the top of a spinning aerial hoop" width="507" height="760" loading="lazy"></a>
+    <a href="images/white-silks-5.jpg" style="--r:0.667"><img src="images/white-silks-5-small.jpg" alt="White silks over a full concert stage" width="507" height="760" loading="lazy"></a>
+    <a href="images/trapeze-10.jpg" style="--r:0.667"><img src="images/trapeze-10-small.jpg" alt="Curled around a trapeze in the dark" width="507" height="760" loading="lazy"></a>
+    <a href="images/white-silks-6.jpg" style="--r:0.667"><img src="images/white-silks-6-small.jpg" alt="Hanging in white silks above the stage lights" width="507" height="760" loading="lazy"></a>
   </div>
   <h3 id="videos">Videos</h3>
   <!-- SHOWREEL: replace with the YouTube embed -->
@@ -93,12 +121,15 @@
 </section>
 
 <section class="about" id="about">
-  <h2>About me</h2>
+  <div>
+    <h2>About me</h2>
+    <img src="images/about.jpg" alt="Adriana seen from behind, holding silks in blue stage light" width="1080" height="720" loading="lazy">
+  </div>
   <div class="prose">
     <p class="lead">I treat the apparatus as if it were a dance floor.</p>
     <p>I discovered aerial arts in 2012, while living in Cardiff in the United Kingdom. I began training at NoFit State Circus and quickly found a new passion.</p>
     <p>When I moved back to Bulgaria, aerial was still part of the traditional circus and out of reach for the general public. So I started teaching. Over the years I have helped aerial arts grow here by training instructors and working to improve teaching methods and safety.</p>
-    <p>I have performed at corporate events, concerts, live shows and cabarets. My specialities are aerial silks, aerial hoop and dance trapeze, and I also have experience with silks doubles, hoop doubles and multi-cord.</p>
+    <p>I have performed at corporate events, concerts, live shows and cabarets. My specialities are aerial silks, aerial hoop and dance trapeze, and I also have experience with silks doubles, hoop doubles and multicorde.</p>
     <p>My style is built on continuous flow, blending with the apparatus and the music. Underneath it are the strength and control that aerial arts depend on.</p>
   </div>
 </section>
@@ -109,8 +140,8 @@
     <div class="direct">
       <p>Tell me the date, the place and how high the ceiling is, and we can work out which act fits.</p>
       <p class="big"><a href="mailto:hello@adrianakoleva.com">hello@adrianakoleva.com</a></p>
-      <!-- PHONE: replace with the real number, as a tel: link -->
-      <p class="big">Phone number</p>
+      <p class="big"><a href="tel:+359884848605">+359 884 848 605</a></p>
+      <p>Sofia, Bulgaria</p>
     </div>
     <!-- Set data-endpoint to a form service address (e.g. Formspree) to receive messages directly.
          While it is empty, the form opens the visitor's own email app with the message filled in. -->
@@ -128,6 +159,12 @@
 
 </main>
 <footer><p>© Adriana Koleva</p><a href="#top">Back to top</a></footer>
+<dialog id="viewer" aria-label="Photo viewer">
+  <img alt="">
+  <button type="button" class="prev">Previous</button>
+  <button type="button" class="next">Next</button>
+  <button type="button" class="close">Close</button>
+</dialog>
 <script src="script.js"></script>
 </body>
 </html>

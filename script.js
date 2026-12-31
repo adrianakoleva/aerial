@@ -78,8 +78,8 @@
     const d = new FormData(form);
     if (!endpoint) {
       const body = `${d.get('message')}\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nEvent date: ${d.get('date') || 'not set'}\nVenue and ceiling height: ${d.get('venue') || 'not set'}`;
-      location.href = `mailto:hello@adrianakoleva.com?subject=${encodeURIComponent('Booking enquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Your email app should open with the message ready to send. If it doesn’t, write to hello@adrianakoleva.com.';
+      location.href = `mailto:adi.koleva000@gmail.com?subject=${encodeURIComponent('Booking enquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+      status.textContent = 'Your email app should open with the message ready to send. If it doesn’t, write to adi.koleva000@gmail.com.';
       return;
     }
     button.disabled = true;
@@ -87,7 +87,7 @@
       const r = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
       if (!r.ok) throw 0;
       form.reset(); status.textContent = 'Message sent. I’ll reply by email.';
-    } catch { status.textContent = 'The message wasn’t sent. Check your connection and try again, or email hello@adrianakoleva.com.'; }
+    } catch { status.textContent = 'The message wasn’t sent. Check your connection and try again, or email adi.koleva000@gmail.com.'; }
     button.disabled = false;
   });
 })();

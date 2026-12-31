@@ -4,7 +4,7 @@
 @font-face{font-family:"Lora";src:url(fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Lora";src:url(fonts/lora-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-:root{--base:#302f34;--raised:#3b3a40;--field:#4a4850;--text:#efedf0;--line:#66636c;--silver:#c3bfc8;--button:#dcd9df;--ink:#29282c;color-scheme:dark;--display:"Cormorant Garamond",Georgia,serif;--pad:clamp(1.25rem,6vw,6rem)}
+:root{--base:#302f34;--mauve:#45414b;--slate:#363b43;--deep:#26252a;--plum:#403c47;--field:#524e5a;--text:#efedf0;--line:#66636c;--silver:#c3bfc8;--button:#dcd9df;--ink:#29282c;color-scheme:dark;--display:"Cormorant Garamond",Georgia,serif;--wave:clamp(5rem,10.5vw,9.5rem);--pad:clamp(1.25rem,6vw,6rem)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--base);color:var(--text);font:400 1.0625rem/1.65 "Lora",Georgia,serif}
@@ -16,7 +16,21 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .skip{position:absolute;left:-99rem;z-index:9;background:var(--base);color:#fff;padding:.75rem 1rem}
 .skip:focus{left:0;top:0}
-section{padding:clamp(4.5rem,9vw,8.5rem) var(--pad)}
+section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(--pad) clamp(4rem,7vw,7rem);background:var(--shade)}
+/* each section has its own shade; --above is the shade of the section before it */
+.about{--shade:var(--mauve);--above:var(--base)}
+.acts{--shade:var(--slate);--above:var(--mauve)}
+.gallery{--shade:var(--deep);--above:var(--slate)}
+.contact{--shade:var(--plum);--above:var(--deep)}
+.wave{position:absolute;left:0;top:-1px;width:100%;height:var(--wave);fill:none;overflow:visible;pointer-events:none}
+.edge{fill:var(--above)}
+.line{stroke:#d3d0d7;stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.line:nth-child(3){stroke-width:1.2;stroke-opacity:.6}
+.line:nth-child(4){stroke:#a09ba7;stroke-width:1}
+.waiting .line{stroke-dasharray:1;stroke-dashoffset:1}
+.seen .line{stroke-dasharray:1;animation:unroll 2.2s cubic-bezier(.3,.1,.2,1) both}
+.seen .line:nth-child(3){animation-delay:.15s}
+.seen .line:nth-child(4){animation-delay:.3s}
 .button{display:inline-block;background:var(--button);color:var(--ink);font:500 1.0625rem/1 "Lora",Georgia,serif;text-decoration:none;padding:1rem 1.6rem;border:0;cursor:pointer}
 .button:hover{background:#fff}
 
@@ -29,15 +43,15 @@ section{padding:clamp(4.5rem,9vw,8.5rem) var(--pad)}
 .ribbon path:nth-child(3){stroke:#8d8993;stroke-width:1.2}
 @keyframes unroll{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 nav{position:relative;grid-column:2;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.25rem 2rem;padding:1.25rem var(--pad)}
-nav a{text-decoration:none;padding:.4rem 0}
-nav a:hover{text-decoration:underline}
+nav a{font:italic 500 1.6rem/1 var(--display);text-decoration:none;padding:.4rem 0}
+nav a:hover{text-decoration:underline wavy 1px;text-underline-offset:.35em}
 .hero-text{position:relative;grid-column:2;align-self:center;padding:9rem var(--pad) 3rem clamp(2rem,5vw,5rem)}
 h1{font-size:clamp(4.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.015em}
 .hero-text p{max-width:30rem;margin:1.25rem 0 0}
 .hero-text .role{font:italic 500 clamp(1.6rem,2.4vw,2.25rem)/1.2 var(--display);color:var(--silver);margin-top:1.75rem}
 .hero-text .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.25rem}
 
-.rig{margin-top:3rem;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(1.25rem,3vw,3rem)}
+.rig{margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(1.25rem,3vw,3rem)}
 /* rows are shared, so headings and lists line up across the acts */
 .rig article{padding-top:2rem;display:grid;grid-template-rows:subgrid;grid-row:span 6;align-content:start}
 .rig article>div{display:contents}
@@ -49,7 +63,7 @@ h4{margin:0;font:italic 500 1.35rem/1.2 var(--display);color:var(--silver)}
 ul{margin:.35rem 0 0;padding-left:1.1rem}
 li::marker{color:var(--silver)}
 
-.acts,.contact{background:var(--raised)}
+
 .gallery h3{margin:3rem 0 1.25rem}
 .album{display:grid;grid-template-columns:4.5rem minmax(0,1fr) 4.5rem;align-items:center;gap:1rem 0}
 .photos{height:min(80svh,52vw);display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -82,7 +96,7 @@ textarea{resize:vertical}
 .wide,.status{grid-column:1/-1}
 form .button{justify-self:start}
 .status{margin:0;min-height:1.5em}
-footer{background:var(--raised);display:flex;justify-content:space-between;padding:1.5rem var(--pad)}
+footer{background:var(--plum);display:flex;justify-content:space-between;padding:1.5rem var(--pad)}
 footer p{margin:0}
 
 #viewer{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#1d1c20;color:#fff}
@@ -100,13 +114,14 @@ footer p{margin:0}
   .hero-photo{height:66svh;margin:0;-webkit-mask-image:linear-gradient(to top,transparent,#000 35%);mask-image:linear-gradient(to top,transparent,#000 35%)}
   .hero-photo img{object-position:30% 68%}
   .ribbon{left:0;width:100%;top:58svh;height:7rem}
-  nav{position:absolute;inset:0 0 auto;color:#fff;justify-content:flex-start;gap:.25rem 1.35rem;padding:1rem var(--pad)}
+  nav{position:absolute;inset:0 0 auto;color:#fff;justify-content:flex-start;gap:.25rem 1.5rem;padding:1rem var(--pad)}
   .hero-text{padding:3.5rem var(--pad) 3rem}
   h1{font-size:clamp(3.5rem,20vw,7rem)}
 }
 @media(max-width:40rem){
-  .rig{grid-template-columns:1fr;gap:0;border-top:0}
-  .rig article{border-top:1px solid var(--line);padding-bottom:3rem}
+  .rig{grid-template-columns:1fr;gap:0}
+  .rig article{padding-bottom:3rem}
+  .rig article+article{border-top:1px solid var(--line)}
   .album{grid-template-columns:1fr 1fr 1fr}
   .photos{grid-area:1/1/2/4;height:min(96vw,72svh)}
   .back{grid-area:2/1}
@@ -114,4 +129,4 @@ footer p{margin:0}
   .count{grid-area:2/2}
   form{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ribbon path{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ribbon path,.seen .line{animation:none}}

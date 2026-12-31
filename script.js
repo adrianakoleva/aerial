@@ -1,3 +1,14 @@
+// The ribbons between sections unroll the first time each one comes into view
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const seen = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.replace('waiting', 'seen');
+    seen.unobserve(e.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.wave').forEach(w => { w.classList.add('waiting'); seen.observe(w); });
+})();
+
 // Showreel: the video downloads only when someone presses play
 (() => {
   const video = document.getElementById('reel'), play = document.querySelector('.play');

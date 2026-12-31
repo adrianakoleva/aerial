@@ -28,9 +28,11 @@ section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(-
 .contact{background-image:radial-gradient(ellipse 50% 40% at 26% 50%,#dcd2ca,transparent)}
 /* light sections use dark text */
 .about,.contact,footer{--text:#2c211d;color:var(--text);color-scheme:light}
-.contact{--field:#f0e8e2;--button:#523a31}
-.contact .button{color:#fff}
+.contact{--field:#f0e8e2}
+.contact,.hero{--button:#523a31}
+.contact .button,.hero .button{color:#fff}
 .contact .button:hover{background:#3a2720}
+.hero .button:hover{background:#6b4d41}
 .wave{position:absolute;left:0;top:-1px;width:100%;height:var(--wave);fill:none;overflow:visible;pointer-events:none}
 .edge{fill:var(--above)}
 .line{stroke:var(--ribbon);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}

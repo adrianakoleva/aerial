@@ -4,7 +4,7 @@
 @font-face{font-family:"Lora";src:url(fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Lora";src:url(fonts/lora-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-:root{--base:#302f34;--medium:#66564f;--deep:#2b2727;--pale:#c4b6ac;--about:#d6d5d7;--field:#524e5a;--text:#efedf0;--line:#66636c;--silver:#c3bfc8;--button:#dcd9df;--ink:#29282c;color-scheme:dark;--display:"Cormorant Garamond",Georgia,serif;--wave:clamp(5rem,10.5vw,9.5rem);--pad:clamp(1.25rem,6vw,6rem)}
+:root{--base:#302f34;--medium:#66564f;--deep:#2b2727;--pale:#c4b6ac;--about:#483a35;--field:#524e5a;--text:#efedf0;--line:#66636c;--silver:#c3bfc8;--button:#dcd9df;--ink:#29282c;color-scheme:dark;--display:"Cormorant Garamond",Georgia,serif;--wave:clamp(5rem,10.5vw,9.5rem);--pad:clamp(1.25rem,6vw,6rem)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--base);color:var(--text);font:400 1.0625rem/1.65 "Lora",Georgia,serif}
@@ -18,16 +18,16 @@ a:hover{text-decoration-thickness:2px}
 .skip:focus{left:0;top:0}
 section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(--pad) clamp(4rem,7vw,7rem);background:var(--shade)}
 /* each section has its own shade; --above is the shade of the section before it */
-.about{--shade:var(--about);--above:var(--base);--ribbon:#a09a9a}
-.acts{--shade:var(--medium);--above:var(--about);--ribbon:#a98f82;--silver:#f3e6dc;--line:#927468;color:#fcf9f7}
+.about{--shade:var(--about);--above:var(--base);--ribbon:#cdb9ad;color:#f7f1ed}
+.acts{--shade:var(--medium);--above:var(--about);--ribbon:#d6c1b4;--silver:#f3e6dc;--line:#927468;color:#fcf9f7}
 .gallery{--shade:var(--deep);--above:var(--medium);--ribbon:#dccabf}
 .contact{--shade:var(--pale);--above:var(--deep);--ribbon:#9a8074}
 /* a soft sheen, like light on the costume; it fades out before the curved edges */
 .acts{background-image:radial-gradient(ellipse 55% 42% at 72% 46%,#8a776d99,transparent),radial-gradient(ellipse 45% 36% at 12% 58%,#7d6a6180,transparent)}
-.about{background-image:radial-gradient(ellipse 50% 40% at 74% 52%,#efeef0,transparent)}
+.about{background-image:radial-gradient(ellipse 50% 40% at 74% 52%,#64524b,transparent)}
 .contact{background-image:radial-gradient(ellipse 50% 40% at 26% 50%,#dcd2ca,transparent)}
 /* light sections use dark text */
-.about,.contact,footer{--text:#2c211d;color:var(--text);color-scheme:light}
+.contact,footer{--text:#2c211d;color:var(--text);color-scheme:light}
 .contact{--field:#f0e8e2}
 .contact{--button:#523a31}
 .contact .button{color:#fff}

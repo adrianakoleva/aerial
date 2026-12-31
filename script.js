@@ -83,7 +83,7 @@
 (() => {
   const form = document.getElementById('form'), status = form.querySelector('.status');
   const button = form.querySelector('button'), endpoint = form.dataset.endpoint;
-  if (endpoint) button.textContent = 'Send message';
+  if (endpoint) button.textContent = 'Get in touch';
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = new FormData(form);

@@ -4,7 +4,7 @@
 @font-face{font-family:"Lora";src:url(fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Lora";src:url(fonts/lora-cyrillic-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-:root{--base:#302f34;--medium:#66564f;--deep:#2b2727;--pale:#c4b6ac;--about:#aaabaf;--field:#524e5a;--text:#efedf0;--line:#66636c;--silver:#c3bfc8;--button:#dcd9df;--ink:#29282c;color-scheme:dark;--display:"Cormorant Garamond",Georgia,serif;--wave:clamp(5rem,10.5vw,9.5rem);--pad:clamp(1.25rem,6vw,6rem)}
+:root{--base:#302f34;--medium:#66564f;--deep:#2b2727;--pale:#c4b6ac;--about:#a99d95;--field:#524e5a;--text:#efedf0;--line:#66636c;--silver:#c3bfc8;--button:#dcd9df;--ink:#29282c;color-scheme:dark;--display:"Cormorant Garamond",Georgia,serif;--wave:clamp(5rem,10.5vw,9.5rem);--pad:clamp(1.25rem,6vw,6rem)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--base);color:var(--text);font:400 1.0625rem/1.65 "Lora",Georgia,serif}
@@ -18,17 +18,10 @@ a:hover{text-decoration-thickness:2px}
 .skip:focus{left:0;top:0}
 section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(--pad) clamp(4rem,7vw,7rem);background:var(--shade)}
 /* each section has its own shade; --above is the shade of the section before it */
-.about{--shade:var(--about);--above:var(--base);--ribbon:#e9e9ec;color:#1d1a1b;color-scheme:light}
+.about{--shade:var(--about);--above:var(--base);--ribbon:#ece4df;color:#211a17;color-scheme:light}
 .acts{--shade:var(--medium);--above:var(--about);--ribbon:#ece4df;--silver:#f3e6dc;--line:#927468;color:#fcf9f7}
 .gallery{--shade:var(--deep);--above:var(--medium);--ribbon:#dccabf}
 .contact{--shade:var(--pale);--above:var(--deep);--ribbon:#9a8074}
-/* brushed metal: angled bands of light in each section's own colour,
-   settling to one flat shade at the bottom so the curved edges match */
-.about{--low:#94959a;--glow:#c3c4c8;--shine:#d9dadd}
-.acts{--low:#55463f;--glow:#77655c;--shine:#836f65}
-.gallery{--low:#211e1e;--glow:#393434;--shine:#474140}
-.contact{--low:#ae9e93;--glow:#d5c9c0;--shine:#e4dbd4}
-.about,.acts,.gallery,.contact{background-image:linear-gradient(to top,var(--shade) 1rem,transparent 18rem),linear-gradient(108deg,var(--low),var(--glow) 20%,var(--shade) 38%,var(--shine) 57%,var(--shade) 74%,var(--low) 88%,var(--glow))}
 /* light sections use dark text */
 .contact,footer{--text:#2c211d;color:var(--text);color-scheme:light}
 .contact{--field:#f0e8e2}

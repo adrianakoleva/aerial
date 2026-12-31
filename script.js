@@ -1,3 +1,16 @@
+// Showreel: the video downloads only when someone presses play
+(() => {
+  const video = document.getElementById('reel'), play = document.querySelector('.play');
+  video.controls = false;
+  play.hidden = false;
+  play.onclick = () => {
+    play.hidden = true;
+    video.controls = true;
+    video.play();
+    video.focus();
+  };
+})();
+
 // Photo album: one photo at a time, with arrows, swipe and arrow keys
 (() => {
   const strip = document.querySelector('.photos'), n = strip.children.length;

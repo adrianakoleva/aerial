@@ -21,6 +21,13 @@
     return parts[i];
   }
 
+  // the language link opens the same section in the other language
+  const lang = bar.querySelector('.lang'), other = lang.getAttribute('href');
+  lang.addEventListener('click', () => {
+    const now = bar.querySelector('[aria-current]');
+    lang.href = other + (now ? now.hash : '');
+  });
+
   let due = false;
   function update() {
     due = false;
@@ -86,7 +93,7 @@
   const count = document.querySelector('.count');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let at = 0, moving;
-  const label = () => { const t = `${at + 1} of ${n}`; if (count.textContent !== t) count.textContent = t; };
+  const label = () => { const t = `${at + 1} ${document.documentElement.lang === 'bg' ? 'от' : 'of'} ${n}`; if (count.textContent !== t) count.textContent = t; };
   const go = i => {
     const wrap = i < 0 || i >= n;
     at = (i + n) % n;
@@ -141,22 +148,30 @@
 (() => {
   const form = document.getElementById('form'), status = form.querySelector('.status');
   const button = form.querySelector('button'), endpoint = form.dataset.endpoint;
-  if (endpoint) button.textContent = 'Get in touch';
+  const say = document.documentElement.lang === 'bg' ? {
+    open: 'Имейл приложението ви ще се отвори с готовото съобщение. Ако това не стане, пишете на contact@adrianakoleva.com.',
+    sent: 'Съобщението е изпратено. Ще ви отговоря по имейл.',
+    failed: 'Съобщението не беше изпратено. Проверете връзката си и опитайте отново или пишете на contact@adrianakoleva.com.'
+  } : {
+    open: 'Your email app should open with the message ready to send. If it doesn’t, write to contact@adrianakoleva.com.',
+    sent: 'Message sent. I’ll reply by email.',
+    failed: 'The message wasn’t sent. Check your connection and try again, or email contact@adrianakoleva.com.'
+  };
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const d = new FormData(form);
     if (!endpoint) {
       const body = `${d.get('message')}\n\nName: ${d.get('name')}\nEmail: ${d.get('email')}`;
       location.href = `mailto:contact@adrianakoleva.com?subject=${encodeURIComponent('Booking enquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Your email app should open with the message ready to send. If it doesn’t, write to contact@adrianakoleva.com.';
+      status.textContent = say.open;
       return;
     }
     button.disabled = true;
     try {
       const r = await fetch(endpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } });
       if (!r.ok) throw 0;
-      form.reset(); status.textContent = 'Message sent. I’ll reply by email.';
-    } catch { status.textContent = 'The message wasn’t sent. Check your connection and try again, or email contact@adrianakoleva.com.'; }
+      form.reset(); status.textContent = say.sent;
+    } catch { status.textContent = say.failed; }
     button.disabled = false;
   });
 })();

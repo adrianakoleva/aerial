@@ -149,7 +149,7 @@
   const form = document.getElementById('form'), status = form.querySelector('.status');
   const button = form.querySelector('button'), endpoint = form.dataset.endpoint;
   const say = document.documentElement.lang === 'bg' ? {
-    open: 'Имейл приложението ви ще се отвори с готовото съобщение. Ако това не стане, пишете на contact@adrianakoleva.com.',
+    open: 'Имейл приложението Ви ще се отвори с готовото съобщение. Ако това не стане, пишете на contact@adrianakoleva.com.',
     sent: 'Съобщението е изпратено. Ще Ви отговоря по имейл.',
     failed: 'Съобщението не беше изпратено. Проверете връзката си и опитайте отново или пишете на contact@adrianakoleva.com.'
   } : {

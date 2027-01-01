@@ -80,14 +80,18 @@ h1{font-size:clamp(4.5rem,8.6vw,9rem);line-height:.86;letter-spacing:-.015em}
 .hero-text .role{font:italic 500 clamp(1.6rem,2.4vw,2.25rem)/1.2 var(--display);color:var(--silver);margin-top:1.75rem}
 .hero-text .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:2.25rem}
 
-.rig{margin-top:1rem;display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(1.25rem,3vw,3rem)}
+.rig{margin-top:1rem;display:grid;grid-template-columns:repeat(6,1fr);gap:0 clamp(1.25rem,3vw,3rem)}
 /* rows are shared, so headings and lists line up across the acts */
-.rig article{padding-top:2rem;display:grid;grid-template-rows:subgrid;grid-row:span 6;align-content:start}
+.rig article{padding-top:2rem;display:grid;grid-template-rows:subgrid;grid-row:span 6;grid-column:span 2;align-content:start}
 .rig article>div{display:contents}
 .rig img{display:block;width:100%;height:auto;margin-bottom:1.5rem}
 .rig p{margin:.6rem 0 1.25rem}
 .rig li+li{margin-top:.35rem}
 .rig .more{margin:1.25rem 0 0}
+/* ambience and custom acts: wider cards, with the photo beside the text */
+.rig .wide{grid-column:span 3;grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.25rem,2vw,2rem);padding-top:clamp(3rem,5vw,4.5rem)}
+.rig .wide>div{display:block}
+.rig .wide img{margin:0}
 h4{margin:0;font:italic 500 1.35rem/1.2 var(--display);color:var(--silver)}
 ul{margin:.35rem 0 0;padding-left:1.1rem}
 li::marker{color:var(--silver)}
@@ -135,7 +139,10 @@ footer p{margin:0}
 .prev{left:.5rem}.next{right:.5rem}#viewer .close{left:50%;transform:translateX(-50%)}
 
 @media(max-width:60rem){
-  .rig{grid-template-columns:1fr 1fr}
+  .rig{grid-template-columns:1fr;gap:3rem;margin-top:2.5rem}
+  .rig article,.rig .wide{grid-column:auto;grid-row:auto;grid-template-rows:none;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem;padding-top:0}
+  .rig article>div{display:block}
+  .rig img{margin:0}
   .about,.contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:48rem){
@@ -152,9 +159,10 @@ footer p{margin:0}
   h1{font-size:clamp(3.5rem,20vw,7rem)}
 }
 @media(max-width:40rem){
-  .rig{grid-template-columns:1fr;gap:0}
-  .rig article{padding-bottom:3rem}
+  .rig{gap:0;margin-top:.5rem}
+  .rig article,.rig .wide{display:block;padding:2rem 0 3rem}
   .rig article+article{border-top:1px solid var(--line)}
+  .rig img,.rig .wide img{margin-bottom:1.5rem}
   .album{grid-template-columns:1fr 1fr 1fr}
   .photos{grid-area:1/1/2/4;height:min(96vw,72svh)}
   .back{grid-area:2/1}

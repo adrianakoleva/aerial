@@ -67,8 +67,14 @@ section{position:relative;padding:calc(var(--wave) + clamp(3rem,5vw,5rem)) var(-
 .up.dark{color:#211a17}
 .up:hover,.up:focus-visible{opacity:1;transform:translateY(-3px)}
 .up.away{opacity:0;visibility:hidden}
-/* the section you are in is bold, while the others step back */
+/* the section you are in: bold, with a small three-line ribbon beneath it, while the others step back */
+.bar a{position:relative}
+.bar a::before{content:"";position:absolute;left:0;right:0;bottom:-.32rem;height:.75rem;background:currentColor;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.3,.1,.2,1),opacity .2s;--curve:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-linecap='round'%3E%3Cpath d='M1 8C18 2 34 2 50 7S82 12 99 5' stroke-width='1.9' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M1 12C20 9 32 0 53 4S85 14 99 9' stroke-width='.8' stroke-opacity='.8' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M1 4C16 2 34 8 50 10S80 7 99 1' stroke-width='.8' stroke-opacity='.8' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");-webkit-mask:var(--curve) center/100% 100% no-repeat;mask:var(--curve) center/100% 100% no-repeat}
+.bar a:hover::before{opacity:.6;clip-path:inset(0)}
+.bar a[aria-current]::before{opacity:1;clip-path:inset(0)}
 .bar a[aria-current]{font-weight:700}
+/* no ribbon under the word while a full-width wave is passing behind the menu */
+.bar.wave-behind a::before{opacity:0;clip-path:inset(0 100% 0 0)}
 .bar:has([aria-current]) a:not([aria-current]):not(:hover){opacity:.78}
 /* keeps room for the bold word, so nothing shifts when it changes */
 .bar a::after{content:attr(data-name);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:700}

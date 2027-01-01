@@ -32,12 +32,6 @@
       a.classList.toggle('dark', pale.includes(at(r.left + r.width / 2, r.top + r.height / 2).id));
     });
 
-    const line = links[0].getBoundingClientRect().bottom;
-    bar.classList.toggle('wave-behind', parts.slice(1).some(p => {
-      const r = waveOf(p).getBoundingClientRect();
-      return r.top < line + 14 && r.bottom > line - 34;
-    }));
-
     const u = up.getBoundingClientRect(), under = at(u.left + u.width / 2, u.top + u.height / 2);
     up.classList.toggle('dark', pale.includes(under.id));
     up.classList.toggle('away', parts[0].getBoundingClientRect().bottom > innerHeight * .75);
